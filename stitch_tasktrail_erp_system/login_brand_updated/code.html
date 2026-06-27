@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NetOps SuperApp | Secure Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "primary-container": "#00a9c1",
+                "inverse-primary": "#006877",
+                "on-secondary": "#1e2e5d",
+                "primary-fixed": "#a5eeff",
+                "outline": "#869396",
+                "primary": "#00A9C1", // Updated to brand cyan accent
+                "surface-variant": "#32343e",
+                "secondary": "#b6c4fd",
+                "surface-container-low": "#191b24",
+                "on-tertiary-container": "#313134",
+                "on-surface": "#e1e1ef",
+                "tertiary-fixed-dim": "#c7c6c9",
+                "on-primary-container": "#003841",
+                "secondary-fixed-dim": "#b6c4fd",
+                "error-container": "#93000a",
+                "on-secondary-fixed-variant": "#364475",
+                "error": "#ffb4ab",
+                "on-error-container": "#ffdad6",
+                "surface-container-high": "#282933",
+                "secondary-fixed": "#dce1ff",
+                "surface-bright": "#373943",
+                "on-surface-variant": "#bcc9cc",
+                "surface-dim": "#11131c",
+                "inverse-surface": "#e1e1ef",
+                "on-secondary-container": "#a5b3eb",
+                "surface-container-highest": "#32343e",
+                "surface-container": "#1d1f29",
+                "on-primary-fixed-variant": "#004e5a",
+                "primary-fixed-dim": "#00A9C1",
+                "background": "#11131c",
+                "tertiary": "#c7c6c9",
+                "on-primary-fixed": "#001f25",
+                "on-tertiary-fixed-variant": "#464649",
+                "on-tertiary": "#303033",
+                "on-tertiary-fixed": "#1b1b1e",
+                "outline-variant": "#3d494c",
+                "inverse-on-surface": "#2e303a",
+                "on-error": "#690005",
+                "on-secondary-fixed": "#061847",
+                "surface-container-lowest": "#0c0e17",
+                "tertiary-container": "#9a999c",
+                "tertiary-fixed": "#e4e2e5",
+                "on-primary": "#00363f",
+                "surface-tint": "#00A9C1",
+                "on-background": "#e1e1ef",
+                "secondary-container": "#364475",
+                "surface": "#11131c"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "margin-desktop": "32px",
+                "base": "4px",
+                "md": "16px",
+                "gutter": "16px",
+                "lg": "24px",
+                "xs": "4px",
+                "sm": "8px",
+                "xl": "32px",
+                "margin-mobile": "16px"
+        },
+        "fontFamily": {
+                "headline-sm": ["Geist"],
+                "headline-md": ["Geist"],
+                "body-lg": ["Geist"],
+                "label-md": ["JetBrains Mono"],
+                "headline-lg": ["Geist"],
+                "body-md": ["Geist"],
+                "label-sm": ["JetBrains Mono"],
+                "headline-lg-mobile": ["Geist"]
+        }
+      },
+    },
+  }
+</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .network-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 169, 193, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 169, 193, 0.05) 1px, transparent 1px);
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            background: rgba(29, 31, 41, 0.85);
+        }
+        .neon-glow {
+            box-shadow: 0 0 30px rgba(0, 169, 193, 0.15);
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-surface-dim font-body-md text-on-surface selection:bg-primary/30 min-h-screen flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Background Layer -->
+<div class="absolute inset-0 network-grid pointer-events-none"></div>
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+<!-- Main Container -->
+<main class="relative z-10 w-full max-w-[440px] px-6 py-12">
+<!-- Header Section -->
+<div class="flex flex-col items-center mb-10 text-center">
+<div class="mb-6 group relative">
+<div class="absolute -inset-4 bg-primary/20 rounded-full blur-xl group-hover:bg-primary/30 transition-all duration-500"></div>
+<img alt="IAS Support Logo" class="relative w-24 h-auto object-contain brightness-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhYK80hrhmt55PT4FiS3HpztOGbp3chYHVndszZVss0BdbDueAgb0PYi6B_qRuY79wNqtyyqNc7iT-pEFZIKRpMnDjWKtg1xdO2p7MJd_a7M5wVEDFdfi79CiFIJ2Z2aM8mchkG9BDMHPfSY96k1kcbGGEOKCF6BhEF5Y0urmeejazJTbNEl-Ic12QtghYMUePIhiw2P-xf5_EvaMWdGM-VMDybfc6nzvx8WIYPnXuu1fhZjY2mJLcVM3MHrQr8dKq-3W1A0dx50w"/>
+</div>
+<h1 class="font-headline-md text-2xl font-semibold tracking-tight text-white mb-2">
+            NetOps SuperApp
+        </h1>
+<p class="text-on-surface-variant text-sm font-medium tracking-wide">
+            IAS Support <span class="mx-1 opacity-40">|</span> Lumina Command Gateway
+        </p>
+</div>
+<!-- Login Card -->
+<section class="glass-effect border border-outline-variant/30 rounded-xl p-8 neon-glow">
+<!-- Security Badge -->
+<div class="flex items-center justify-center gap-2 mb-8 py-2 px-4 rounded-full bg-surface-container-highest/50 border border-outline-variant/20 w-fit mx-auto">
+<span class="material-symbols-outlined text-[14px] text-primary animate-pulse">lock</span>
+<span class="font-label-sm text-[10px] font-bold uppercase tracking-[0.15em] text-primary">Encrypted Session</span>
+</div>
+<form action="#" class="space-y-6">
+<!-- Employee ID Field -->
+<div class="space-y-2">
+<label class="block font-label-sm text-[10px] font-bold text-on-surface-variant uppercase tracking-widest ml-1" for="employee_id">Employee ID / Email</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">person</span>
+<input class="w-full bg-surface-container-high/50 border border-outline-variant rounded-lg py-3.5 pl-12 pr-4 text-white focus:ring-1 focus:ring-primary focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40" id="employee_id" name="employee_id" placeholder="IAS-2024-XXXX" required="" type="text"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="block font-label-sm text-[10px] font-bold text-on-surface-variant uppercase tracking-widest" for="password">Password</label>
+<a class="font-label-sm text-[11px] font-bold text-primary hover:text-primary-fixed-dim transition-colors uppercase tracking-wider" href="#">Forgot?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors">key</span>
+<input class="w-full bg-surface-container-high/50 border border-outline-variant rounded-lg py-3.5 pl-12 pr-4 text-white focus:ring-1 focus:ring-primary focus:border-primary transition-all outline-none placeholder:text-on-surface-variant/40" id="password" name="password" placeholder="••••••••••••" required="" type="password"/>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-label-md font-bold text-sm uppercase tracking-widest py-4 rounded-lg transition-all duration-300 transform active:scale-[0.98] shadow-lg shadow-primary/20 flex items-center justify-center gap-2 group" type="submit">
+                Initialize Access
+                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 text-center">
+<p class="text-xs text-on-surface-variant font-body-md">
+                New engineer? <a class="text-primary font-bold hover:underline ml-1" href="#">Request Access</a>
+</p>
+</div>
+</section>
+<!-- Footer Information -->
+<footer class="mt-12 text-center space-y-4">
+<div class="flex justify-center items-center gap-4 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="h-6 w-px bg-outline-variant"></div>
+<span class="font-label-sm text-[10px] font-semibold text-on-surface-variant uppercase tracking-widest">Lumina Command Authority</span>
+</div>
+<div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+<a class="font-label-sm text-[10px] text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest font-medium" href="#">Compliance</a>
+<a class="font-label-sm text-[10px] text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest font-medium" href="#">Network Status</a>
+<a class="font-label-sm text-[10px] text-on-surface-variant hover:text-primary transition-colors uppercase tracking-widest font-medium" href="#">Contact Support</a>
+</div>
+<p class="font-label-sm text-[9px] text-on-surface-variant/40 mt-6 tracking-tight">
+            This system is for authorized personnel only. All access is logged and monitored under Lumina Command Protocols.
+        </p>
+</footer>
+</main>
+<!-- Subtle Data Stream Effect -->
+<div class="fixed bottom-0 left-0 w-full h-1 overflow-hidden pointer-events-none opacity-20">
+<div class="h-full bg-primary animate-pulse-slow w-[30%] blur-sm"></div>
+</div>
+<script>
+    // Micro-interaction: Input focus effects
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('focus', () => {
+            input.closest('.glass-effect').style.boxShadow = '0 0 40px rgba(0, 169, 193, 0.25)';
+        });
+        input.addEventListener('blur', () => {
+            input.closest('.glass-effect').style.boxShadow = '0 0 30px rgba(0, 169, 193, 0.15)';
+        });
+    });
+
+    // Form submission animation mock
+    document.querySelector('form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = e.target.querySelector('button');
+        const originalContent = btn.innerHTML;
+        btn.innerHTML = '<span class="material-symbols-outlined animate-spin">sync</span> VERIFYING...';
+        btn.disabled = true;
+        btn.classList.add('opacity-80');
+        
+        setTimeout(() => {
+            btn.innerHTML = '<span class="material-symbols-outlined">check_circle</span> AUTHORIZED';
+            btn.classList.replace('bg-primary', 'bg-green-600');
+        }, 1500);
+    });
+</script>
+</body></html>

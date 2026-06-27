@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Network Monitoring | Lumina Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --glass-bg: rgba(29, 31, 41, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+        body {
+            background-color: #11131c;
+            color: #e1e1ef;
+            font-family: 'Geist', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+        .status-glow-up {
+            box-shadow: 0 0 20px rgba(0, 169, 193, 0.1);
+        }
+        .status-glow-down {
+            box-shadow: 0 0 20px rgba(255, 180, 171, 0.1);
+        }
+        .rim-light {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        /* Custom Colors based on Lumina Command Theme */
+        .status-up { color: #00a9c1; } 
+        .status-down { color: #ffb4ab; } 
+        .status-warning { color: #c7c6c9; } 
+        .bg-status-up { background-color: #00a9c1; }
+        .bg-status-down { background-color: #ffb4ab; }
+        .bg-status-warning { background-color: #c7c6c9; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#00a9c1",
+                        "inverse-primary": "#006877",
+                        "on-secondary": "#1e2e5d",
+                        "primary-fixed": "#a5eeff",
+                        "outline": "#869396",
+                        "primary": "#58d7f0",
+                        "surface-variant": "#32343e",
+                        "secondary": "#b6c4fd",
+                        "surface-container-low": "#191b24",
+                        "on-tertiary-container": "#313134",
+                        "on-surface": "#e1e1ef",
+                        "tertiary-fixed-dim": "#c7c6c9",
+                        "on-primary-container": "#003841",
+                        "secondary-fixed-dim": "#b6c4fd",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#364475",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#282933",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-bright": "#373943",
+                        "on-surface-variant": "#bcc9cc",
+                        "surface-dim": "#11131c",
+                        "inverse-surface": "#e1e1ef",
+                        "on-secondary-container": "#a5b3eb",
+                        "surface-container-highest": "#32343e",
+                        "surface-container": "#1d1f29",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "primary-fixed-dim": "#58d7f0",
+                        "background": "#11131c",
+                        "tertiary": "#c7c6c9",
+                        "on-primary-fixed": "#001f25",
+                        "on-tertiary-fixed-variant": "#464649",
+                        "on-tertiary": "#303033",
+                        "on-tertiary-fixed": "#1b1b1e",
+                        "outline-variant": "#3d494c",
+                        "inverse-on-surface": "#2e303a",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#061847",
+                        "surface-container-lowest": "#0c0e17",
+                        "tertiary-container": "#9a999c",
+                        "tertiary-fixed": "#e4e2e5",
+                        "on-primary": "#00363f",
+                        "surface-tint": "#58d7f0",
+                        "on-background": "#e1e1ef",
+                        "secondary-container": "#364475",
+                        "surface": "#11131c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "grid-gutter": "20px",
+                        "component-padding-y": "12px",
+                        "container-padding": "24px",
+                        "component-padding-x": "16px",
+                        "stack-gap": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="flex min-h-screen bg-background">
+<!-- SideNavBar Component Implementation -->
+<aside class="fixed left-0 top-0 h-full w-64 z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-white/10 flex flex-col py-component-padding-y">
+<div class="mb-8 px-container-padding">
+<img alt="IAS Support Logo" class="h-10 w-auto mb-2 filter brightness-0 invert opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhYK80hrhmt55PT4FiS3HpztOGbp3chYHVndszZVss0BdbDueAgb0PYi6B_qRuY79wNqtyyqNc7iT-pEFZIKRpMnDjWKtg1xdO2p7MJd_a7M5wVEDFdfi79CiFIJ2Z2aM8mchkG9BDMHPfSY96k1kcbGGEOKCF6BhEF5Y0urmeejazJTbNEl-Ic12QtghYMUePIhiw2P-xf5_EvaMWdGM-VMDybfc6nzvx8WIYPnXuu1fhZjY2mJLcVM3MHrQr8dKq-3W1A0dx50w"/>
+<h1 class="text-headline-sm font-bold text-primary-container uppercase tracking-wider">Lumina Command</h1>
+<p class="text-[10px] font-bold text-on-surface-variant opacity-70 uppercase tracking-widest">Network Stable</p>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto custom-scrollbar px-3">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-semibold text-[13px] hover:text-primary hover:bg-white/5 transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-primary-container font-bold text-[13px] border-l-2 border-primary-container bg-primary-container/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">hub</span>
+<span>Network Monitoring</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-semibold text-[13px] hover:text-primary hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">calendar_today</span>
+<span>PM Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-semibold text-[13px] hover:text-primary hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">build</span>
+<span>Work Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-semibold text-[13px] hover:text-primary hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-semibold text-[13px] hover:text-primary hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-xl">qr_code_scanner</span>
+<span>Scan QR</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 px-3 space-y-1 border-t border-white/5">
+<div class="mb-4 px-4 py-3 rounded bg-primary-container/10 border border-primary-container/20">
+<p class="text-[10px] font-bold text-primary-container uppercase tracking-[0.2em] mb-1">System Alert</p>
+<p class="text-body-md font-extrabold text-primary-container">Network Optimal</p>
+</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-semibold text-[13px] hover:text-primary hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">support_agent</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-on-surface-variant font-semibold text-[13px] hover:text-primary hover:bg-white/5 transition-all" href="#">
+<span class="material-symbols-outlined text-xl">terminal</span>
+<span>Logs</span>
+</a>
+<div class="mt-6 flex items-center gap-3 px-4 py-3 bg-white/5 rounded-lg">
+<div class="w-10 h-10 rounded-full border border-white/10 overflow-hidden shrink-0">
+<img alt="Engineer profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCdhsoGEYXnC5RM3GnrIArj06kkE3sVRZAjSM5894rd9mkVS6KQLNgTYQRCZ6yrmQ6olfNowVIOjy2u2P0kTIsWzGjrPeVBGZMiNyhYHjjy9KpZcm8kd-9DLwRM_78mXhLPxDJrHnXYpl9Wj_1HTZpx8sPvVMzdctMbFy7gpygFoFwr5dQOy3u0W-uFfnBulRyTKmeao98F34TpdBeC1tJ9N3lqoOIrFcsPAXiq4hT56gQa9uS7hae2z1fyG8HHtpHR5ohcEjUiDE"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-bold text-on-surface truncate">Engineer Alpha</span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider">Shift Lead</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col relative">
+<!-- TopAppBar Component Implementation -->
+<header class="fixed top-0 right-0 left-64 h-16 z-40 bg-surface/60 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-container-padding">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<img alt="IAS Support" class="h-6 w-auto filter brightness-0 invert opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhYK80hrhmt55PT4FiS3HpztOGbp3chYHVndszZVss0BdbDueAgb0PYi6B_qRuY79wNqtyyqNc7iT-pEFZIKRpMnDjWKtg1xdO2p7MJd_a7M5wVEDFdfi79CiFIJ2Z2aM8mchkG9BDMHPfSY96k1kcbGGEOKCF6BhEF5Y0urmeejazJTbNEl-Ic12QtghYMUePIhiw2P-xf5_EvaMWdGM-VMDybfc6nzvx8WIYPnXuu1fhZjY2mJLcVM3MHrQr8dKq-3W1A0dx50w"/>
+<h2 class="text-headline-sm font-extrabold text-primary-container">Lumina Command</h2>
+</div>
+<div class="hidden md:flex items-center bg-white/5 border border-white/10 rounded-full px-4 py-1.5 w-64 focus-within:border-primary-container/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-medium text-on-surface placeholder:text-on-surface-variant/40 w-full ml-2" placeholder="Search devices..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-primary-container border-b-2 border-primary-container pb-1 font-bold text-[13px] tracking-wide" href="#">Live Alerts</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-bold text-[13px] tracking-wide" href="#">Field Logs</a>
+</nav>
+<div class="h-6 w-[1px] bg-white/10 mx-2"></div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary-container transition-transform active:scale-95 cursor-pointer relative">
+                    notifications
+                    <span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary-container transition-transform active:scale-95 cursor-pointer">settings</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary-container transition-transform active:scale-95 cursor-pointer">help</button>
+<button class="bg-surface-container-highest px-4 py-1.5 rounded-full border border-white/10 text-[10px] font-black hover:bg-white/10 hover:text-primary-container transition-colors active:scale-95 tracking-widest uppercase">
+                    MAINTENANCE MODE
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<div class="mt-16 p-container-padding space-y-8 flex-1 overflow-y-auto">
+<!-- Dashboard Stats -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-grid-gutter">
+<div class="glass-panel p-6 rounded-xl rim-light border-white/5 hover:border-primary-container/20 transition-all group">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.15em]">Total Devices</p>
+<h3 class="text-headline-lg font-data-mono text-on-surface mt-2">124</h3>
+<div class="mt-4 flex items-center gap-1.5 status-up">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-[12px] font-data-mono font-bold">+2 added today</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl rim-light border-white/5 hover:border-primary-container/20 transition-all">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.15em]">Network Load</p>
+<h3 class="text-headline-lg font-data-mono text-on-surface mt-2">42%</h3>
+<div class="mt-4 flex items-center gap-1.5 status-warning">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="text-[12px] font-bold">Normal Latency</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl rim-light border-white/5 hover:border-error/20 transition-all group">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.15em] text-error/80">Active Alerts</p>
+<h3 class="text-headline-lg font-data-mono text-error mt-2">03</h3>
+<div class="mt-4 flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="text-[12px] font-bold">Priority level: High</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl rim-light border-white/5 hover:border-primary-container/20 transition-all bg-primary-container/5">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.15em]">Network Uptime</p>
+<h3 class="text-headline-lg font-data-mono text-primary-container mt-2">99.9%</h3>
+<div class="mt-4 flex items-center gap-1.5 text-primary-container">
+<span class="material-symbols-outlined text-sm">verified</span>
+<span class="text-[12px] font-bold">Target maintained</span>
+</div>
+</div>
+</section>
+<!-- Filters & Map Header -->
+<section class="flex flex-col md:flex-row justify-between items-end md:items-center gap-4">
+<div>
+<h2 class="text-headline-md font-bold text-on-surface">Node Topology</h2>
+<p class="text-body-md font-medium text-on-surface-variant">Regional Hub Alpha Monitoring Cluster</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded border border-white/10">
+<button class="px-4 py-2 rounded bg-primary-container text-on-primary-container font-black text-[10px] uppercase tracking-wider transition-all">All Devices</button>
+<button class="px-4 py-2 rounded hover:bg-white/5 transition-colors text-on-surface-variant font-black text-[10px] uppercase tracking-wider">Critical Only</button>
+<button class="px-4 py-2 rounded hover:bg-white/5 transition-colors text-on-surface-variant font-black text-[10px] uppercase tracking-wider">By Location</button>
+</div>
+</section>
+<!-- Device Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-grid-gutter">
+<!-- Device Card 1 (UP) -->
+<div class="glass-panel rounded-xl rim-light overflow-hidden transition-all hover:scale-[1.01] hover:bg-white/5 cursor-pointer status-glow-up border-primary-container/20">
+<div class="p-5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-data-mono font-bold text-on-surface tracking-tight text-[14px]">RT-ALPHA-01</h4>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-0.5">Core Router / Layer 3</p>
+</div>
+<span class="bg-primary-container/10 text-primary-container text-[10px] font-black px-2 py-0.5 rounded flex items-center gap-1.5 border border-primary-container/20 uppercase tracking-[0.15em]">
+<span class="w-1.5 h-1.5 bg-primary-container rounded-full animate-pulse"></span>
+                            UP
+                        </span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-medium text-on-surface-variant">
+<span class="opacity-60 uppercase tracking-wider font-bold">IP Address</span>
+<span class="text-primary-container font-data-mono font-bold">10.0.12.254</span>
+</div>
+<div class="flex justify-between text-[11px] font-medium text-on-surface-variant">
+<span class="opacity-60 uppercase tracking-wider font-bold">Latency</span>
+<span class="status-up font-data-mono font-bold">12ms</span>
+</div>
+</div>
+<div class="mt-6 h-12 w-full relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0 35 L10 32 L20 36 L30 25 L40 28 L50 22 L60 25 L70 15 L80 18 L90 12 L100 15" fill="none" stroke="#00a9c1" stroke-width="1.5"></path>
+<path d="M0 35 L10 32 L20 36 L30 25 L40 28 L50 22 L60 25 L70 15 L80 18 L90 12 L100 15 V40 H0 Z" fill="url(#grad1)"></path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#00a9c1;stop-opacity:0.15"></stop>
+<stop offset="100%" style="stop-color:#00a9c1;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+</div>
+<!-- Device Card 2 (DOWN) -->
+<div class="glass-panel rounded-xl rim-light overflow-hidden transition-all hover:scale-[1.01] hover:bg-white/5 cursor-pointer status-glow-down border-error/20">
+<div class="p-5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-data-mono font-bold text-on-surface tracking-tight text-[14px]">SW-GATE-04</h4>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-0.5">Access Switch / Tier 1</p>
+</div>
+<span class="bg-error/10 text-error text-[10px] font-black px-2 py-0.5 rounded flex items-center gap-1.5 border border-error/20 uppercase tracking-[0.15em]">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+                            DOWN
+                        </span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-medium text-on-surface-variant">
+<span class="opacity-60 uppercase tracking-wider font-bold">IP Address</span>
+<span class="text-on-surface font-data-mono font-bold">10.0.44.12</span>
+</div>
+<div class="flex justify-between text-[11px] font-medium text-on-surface-variant">
+<span class="opacity-60 uppercase tracking-wider font-bold">Latency</span>
+<span class="text-error font-data-mono font-bold">TIMEOUT</span>
+</div>
+</div>
+<div class="mt-6 h-12 w-full flex items-center justify-center border border-error/20 rounded bg-error/5">
+<span class="text-[9px] text-error font-black uppercase tracking-widest">Packet Loss detected</span>
+</div>
+</div>
+</div>
+<!-- Device Card 3 (MAINTENANCE) -->
+<div class="glass-panel rounded-xl rim-light overflow-hidden transition-all hover:scale-[1.01] hover:bg-white/5 cursor-pointer border-white/10">
+<div class="p-5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-data-mono font-bold text-on-surface tracking-tight text-[14px]">AP-HUB-22</h4>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-0.5">Wifi 6 AP / Internal</p>
+</div>
+<span class="bg-tertiary-fixed-dim/20 text-tertiary-fixed-dim text-[10px] font-black px-2 py-0.5 rounded flex items-center gap-1.5 border border-tertiary-fixed-dim/30 uppercase tracking-[0.15em]">
+<span class="material-symbols-outlined text-[10px]">build</span>
+                            MAINT
+                        </span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-medium text-on-surface-variant">
+<span class="opacity-60 uppercase tracking-wider font-bold">IP Address</span>
+<span class="text-on-surface font-data-mono font-bold">10.0.22.88</span>
+</div>
+<div class="flex justify-between text-[11px] font-medium text-on-surface-variant">
+<span class="opacity-60 uppercase tracking-wider font-bold">Firmware</span>
+<span class="text-on-surface-variant font-data-mono font-bold">v2.4.0-rc</span>
+</div>
+</div>
+<div class="mt-6 h-12 w-full flex flex-col justify-end">
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[65%]"></div>
+</div>
+<p class="text-[9px] text-on-surface-variant mt-2 text-center uppercase font-black tracking-widest">Update in Progress <span class="font-data-mono">65%</span></p>
+</div>
+</div>
+</div>
+<!-- Device Card 4 (UP) -->
+<div class="glass-panel rounded-xl rim-light overflow-hidden transition-all hover:scale-[1.01] hover:bg-white/5 cursor-pointer status-glow-up border-primary-container/20">
+<div class="p-5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h4 class="text-data-mono font-bold text-on-surface tracking-tight text-[14px]">FW-MAIN-01</h4>
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-0.5">NextGen Firewall</p>
+</div>
+<span class="bg-primary-container/10 text-primary-container text-[10px] font-black px-2 py-0.5 rounded flex items-center gap-1.5 border border-primary-container/20 uppercase tracking-[0.15em]">
+<span class="w-1.5 h-1.5 bg-primary-container rounded-full animate-pulse"></span>
+                            UP
+                        </span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-[11px] font-medium text-on-surface-variant">
+<span class="opacity-60 uppercase tracking-wider font-bold">IP Address</span>
+<span class="text-on-surface font-data-mono font-bold">10.0.1.1</span>
+</div>
+<div class="flex justify-between text-[11px] font-medium text-on-surface-variant">
+<span class="opacity-60 uppercase tracking-wider font-bold">Thruput</span>
+<span class="status-up font-data-mono font-bold">4.2 Gbps</span>
+</div>
+</div>
+<div class="mt-6 h-12 w-full relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 100 40">
+<path d="M0 20 L10 25 L20 22 L30 28 L40 20 L50 15 L60 18 L70 12 L80 15 L90 10 L100 8" fill="none" stroke="#00a9c1" stroke-width="1.5"></path>
+<path d="M0 20 L10 25 L20 22 L30 28 L40 20 L50 15 L60 18 L70 12 L80 15 L90 10 L100 8 V40 H0 Z" fill="url(#grad2)"></path>
+<defs>
+<lineargradient id="grad2" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#00a9c1;stop-opacity:0.15"></stop>
+<stop offset="100%" style="stop-color:#00a9c1;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+</div>
+<!-- Generic Row 2 -->
+<div class="glass-panel rounded-xl rim-light p-5 hover:bg-white/5 transition-all cursor-pointer border-white/5">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-data-mono font-bold text-on-surface text-[13px]">SW-HGR-01</h4>
+<span class="text-primary-container text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded bg-primary-container/10">UP</span>
+</div>
+<p class="text-[10px] text-on-surface-variant font-data-mono font-bold mb-4 tracking-tight">10.0.12.55</p>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[92%]"></div>
+</div>
+</div>
+<div class="glass-panel rounded-xl rim-light p-5 hover:bg-white/5 transition-all cursor-pointer border-white/5">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-data-mono font-bold text-on-surface text-[13px]">AP-LOBBY-03</h4>
+<span class="text-primary-container text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded bg-primary-container/10">UP</span>
+</div>
+<p class="text-[10px] text-on-surface-variant font-data-mono font-bold mb-4 tracking-tight">10.0.22.11</p>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[88%]"></div>
+</div>
+</div>
+<div class="glass-panel rounded-xl rim-light p-5 hover:bg-white/5 transition-all cursor-pointer border-error/20 bg-error/5">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-data-mono font-bold text-on-surface text-[13px]">SW-RUN-02</h4>
+<span class="text-error text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded bg-error/20">DOWN</span>
+</div>
+<p class="text-[10px] text-on-surface-variant font-data-mono font-bold mb-4 tracking-tight">10.0.99.12</p>
+<div class="text-[9px] text-error font-black tracking-widest uppercase">POWER LOSS</div>
+</div>
+<div class="glass-panel rounded-xl rim-light p-5 hover:bg-white/5 transition-all cursor-pointer border-white/5">
+<div class="flex justify-between items-start mb-4">
+<h4 class="text-data-mono font-bold text-on-surface text-[13px]">RT-EXT-02</h4>
+<span class="text-primary-container text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded bg-primary-container/10">UP</span>
+</div>
+<p class="text-[10px] text-on-surface-variant font-data-mono font-bold mb-4 tracking-tight">192.168.1.1</p>
+<div class="h-1 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[15%]"></div>
+</div>
+</div>
+</section>
+<!-- Network Topology Map & Logs -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-grid-gutter pb-8">
+<div class="lg:col-span-2 glass-panel rounded-xl p-6 relative overflow-hidden min-h-[400px] border-white/5">
+<div class="absolute top-6 left-6 z-10">
+<h4 class="font-bold text-primary-container uppercase text-sm tracking-widest">Cluster Visualization</h4>
+<p class="text-[11px] font-medium text-on-surface-variant mt-1">Interactive Hub Alpha connectivity</p>
+</div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<!-- Precise Topology Visualization -->
+<div class="relative w-80 h-80">
+<!-- Orbitals -->
+<div class="absolute inset-0 border border-white/5 rounded-full animate-[spin_40s_linear_infinite]"></div>
+<div class="absolute inset-8 border border-white/10 rounded-full animate-[spin_25s_linear_infinite_reverse]"></div>
+<div class="absolute inset-20 border border-white/20 rounded-full animate-[spin_15s_linear_infinite]"></div>
+<!-- Core Node -->
+<div class="absolute inset-[40%] bg-primary-container/10 border border-primary-container/40 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(0,169,193,0.15)]">
+<div class="w-4 h-4 bg-primary-container rounded-full shadow-[0_0_10px_#00a9c1]"></div>
+</div>
+<!-- Satellite Nodes -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-primary-container rounded-full shadow-[0_0_8px_#00a9c1]"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-3 h-3 bg-error rounded-full shadow-[0_0_8px_#ffb4ab]"></div>
+<div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 bg-primary-container rounded-full"></div>
+<div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 bg-primary-container rounded-full"></div>
+</div>
+</div>
+<div class="absolute bottom-6 right-6 flex gap-2">
+<button class="bg-surface-container-high/80 hover:bg-primary-container hover:text-on-primary-container p-2 rounded border border-white/10 transition-all active:scale-90">
+<span class="material-symbols-outlined text-lg">zoom_in</span>
+</button>
+<button class="bg-surface-container-high/80 hover:bg-primary-container hover:text-on-primary-container p-2 rounded border border-white/10 transition-all active:scale-90">
+<span class="material-symbols-outlined text-lg">fullscreen</span>
+</button>
+</div>
+</div>
+<div class="glass-panel rounded-xl p-6 flex flex-col border-white/5">
+<h4 class="font-bold text-primary-container uppercase text-sm tracking-widest mb-6">System Logs</h4>
+<div class="flex-1 space-y-5 overflow-y-auto pr-2 custom-scrollbar max-h-[320px]">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-error text-lg mt-0.5" style="font-variation-settings: 'FILL' 1;">error</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-data-mono text-error uppercase font-bold tracking-widest">14:22:15 - ALERT</span>
+<p class="text-body-md font-medium text-on-surface mt-1 leading-relaxed">SW-GATE-04 connection lost. Ping failure after 3 attempts.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary text-lg mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-data-mono text-tertiary uppercase font-bold tracking-widest">14:15:02 - WARNING</span>
+<p class="text-body-md font-medium text-on-surface mt-1 leading-relaxed">High CPU load on FW-MAIN-01 (<span class="font-data-mono">82%</span>). Security scan active.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined status-up text-lg mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-data-mono status-up uppercase font-bold tracking-widest">14:05:44 - INFO</span>
+<p class="text-body-md font-medium text-on-surface mt-1 leading-relaxed">Daily backup for Hub Alpha successfully uploaded to Cloud-02.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-lg mt-0.5" style="font-variation-settings: 'FILL' 1;">construction</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-data-mono text-tertiary-fixed-dim uppercase font-bold tracking-widest">13:58:20 - MAINT</span>
+<p class="text-body-md font-medium text-on-surface mt-1 leading-relaxed">Scheduled firmware update initiated for AP-HUB-22.</p>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full py-3 bg-white/5 border border-white/10 rounded text-[10px] font-black hover:bg-primary-container hover:text-on-primary-container transition-all text-on-surface-variant uppercase tracking-[0.2em] active:scale-95">
+                    View Full Event Log
+                </button>
+</div>
+</section>
+</div>
+</main>
+<!-- FAB for QR Scan -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-[0_8px_24px_rgba(0,169,193,0.3)] hover:scale-110 active:scale-95 transition-all z-50 md:hidden">
+<span class="material-symbols-outlined text-3xl">qr_code_scanner</span>
+</button>
+<script>
+    // Pulse effect for down elements based on status-glow-down class
+    const downElements = document.querySelectorAll('.status-glow-down');
+    downElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            el.style.boxShadow = "0 0 35px rgba(255, 180, 171, 0.25)";
+        });
+        el.addEventListener('mouseleave', () => {
+            el.style.boxShadow = "0 0 20px rgba(255, 180, 171, 0.1)";
+        });
+    });
+</script>
+</body></html>

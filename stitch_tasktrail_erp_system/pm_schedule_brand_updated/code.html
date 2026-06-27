@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Command | PM Schedule</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#00a9c1",
+                        "inverse-primary": "#006877",
+                        "on-secondary": "#1e2e5d",
+                        "primary-fixed": "#a5eeff",
+                        "outline": "#869396",
+                        "primary": "#00A9C1",
+                        "surface-variant": "#32343e",
+                        "secondary": "#b6c4fd",
+                        "surface-container-low": "#191b24",
+                        "on-tertiary-container": "#313134",
+                        "on-surface": "#e1e1ef",
+                        "tertiary-fixed-dim": "#c7c6c9",
+                        "on-primary-container": "#003841",
+                        "secondary-fixed-dim": "#b6c4fd",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#364475",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#282933",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-bright": "#373943",
+                        "on-surface-variant": "#bcc9cc",
+                        "surface-dim": "#11131c",
+                        "inverse-surface": "#e1e1ef",
+                        "on-secondary-container": "#a5b3eb",
+                        "surface-container-highest": "#32343e",
+                        "surface-container": "#1d1f29",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "primary-fixed-dim": "#58d7f0",
+                        "background": "#11131c",
+                        "tertiary": "#c7c6c9",
+                        "on-primary-fixed": "#001f25",
+                        "on-tertiary-fixed-variant": "#464649",
+                        "on-tertiary": "#303033",
+                        "on-tertiary-fixed": "#1b1b1e",
+                        "outline-variant": "#3d494c",
+                        "inverse-on-surface": "#2e303a",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#061847",
+                        "surface-container-lowest": "#0c0e17",
+                        "tertiary-container": "#9a999c",
+                        "tertiary-fixed": "#e4e2e5",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#00A9C1",
+                        "on-background": "#e1e1ef",
+                        "secondary-container": "#364475",
+                        "surface": "#11131c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "container-padding": "24px",
+                        "grid-gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "mono-technical": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #11131c;
+            color: #e1e1ef;
+            font-family: 'Geist', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+        .date-cell:hover .date-overlay {
+            opacity: 1;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        .font-mono-technical {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.01em;
+        }
+    </style>
+</head>
+<body class="dark h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-white/10 flex flex-col py-6">
+<div class="mb-8 px-6">
+<img alt="IAS Support Logo" class="h-10 w-auto mb-2 brightness-0 invert opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhYK80hrhmt55PT4FiS3HpztOGbp3chYHVndszZVss0BdbDueAgb0PYi6B_qRuY79wNqtyyqNc7iT-pEFZIKRpMnDjWKtg1xdO2p7MJd_a7M5wVEDFdfi79CiFIJ2Z2aM8mchkG9BDMHPfSY96k1kcbGGEOKCF6BhEF5Y0urmeejazJTbNEl-Ic12QtghYMUePIhiw2P-xf5_EvaMWdGM-VMDybfc6nzvx8WIYPnXuu1fhZjY2mJLcVM3MHrQr8dKq-3W1A0dx50w"/>
+<h1 class="text-headline-md font-headline-md text-primary tracking-tight">Lumina Command</h1>
+<p class="text-label-md font-label-md text-on-surface-variant uppercase">Network Stable</p>
+</div>
+<nav class="flex-grow space-y-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+<span class="text-label-md font-label-md">Network Monitoring</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-primary border-l-2 border-primary bg-primary/5 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="text-label-md font-label-md">PM Schedule</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">build</span>
+<span class="text-label-md font-label-md">Work Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="text-label-md font-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span class="text-label-md font-label-md">Scan QR</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-white/10 pt-4 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 transition-all duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+<span class="text-label-md font-label-md">Logs</span>
+</a>
+<div class="flex items-center gap-3 px-4 py-4 mt-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-white/10 overflow-hidden">
+<img alt="System Operator" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs29DTc9Sza_ioIx-Mmmlc_nOrGyJaUZJGMmD8RPbYTWDYfwiF6pYZj1YKuyoI0Epn0Bk_hsnTFhyQiNBGaRgmbKPUDwoDLPTzQo03gzLdcNAKdDXpYXCcNcHCG2gQAiMPvgQQSY5X0WGhChsn4qXhnwzb1ypVKnGOmY3pQKHH8L3_Wjljpn0SSgkTiMCM-WG8dySrskp7GYZQ4jXUNULf5zEzn8BXVsNlcfjjexiX7F8WVJ9xFIpH3zJdyjJgk8rFgREKLA4BXdE"/>
+</div>
+<div class="flex flex-col">
+<span class="text-label-md text-on-surface font-semibold">Lead Engineer</span>
+<span class="text-[10px] text-primary uppercase font-bold font-mono-technical">ONLINE</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-surface/60 backdrop-blur-xl border-b border-white/10 h-16 flex justify-between items-center px-6 ml-0">
+<div class="flex items-center gap-8 pl-64">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors text-[20px]">search</span>
+<input class="bg-surface-container-lowest border-white/5 rounded-lg pl-10 pr-4 py-2 text-body-md focus:ring-1 focus:ring-primary w-72 transition-all outline-none" placeholder="Search Assets or Personnel..." type="text"/>
+</div>
+<nav class="hidden lg:flex gap-6">
+<a class="text-on-surface-variant hover:text-primary font-body-md transition-colors font-medium" href="#">Live Alerts</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md transition-colors font-medium" href="#">Field Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-label-sm text-primary text-[10px] font-mono-technical">MAINTENANCE MODE</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-on-surface-variant hover:bg-white/5 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[24px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-white/5 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-white/5 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[24px]">help</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 pt-16 h-full overflow-y-auto">
+<div class="p-container max-w-[1600px] mx-auto px-6">
+<div class="flex justify-between items-end mb-8 pt-4">
+<div>
+<h2 class="text-headline-lg font-headline-lg text-on-surface tracking-tight">Preventive Maintenance Schedule</h2>
+<p class="text-body-md text-on-surface-variant font-medium">Manage routine system calibrations and scheduled hardware inspections.</p>
+</div>
+<button class="bg-primary text-on-primary font-bold px-6 py-2.5 rounded-lg flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-[20px] font-bold">add</span>
+<span class="text-label-md">ADD NEW PM SCHEDULE</span>
+</button>
+</div>
+<div class="grid grid-cols-12 gap-grid-gutter pb-8">
+<!-- Calendar Section -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-low border border-white/10 rounded-xl overflow-hidden flex flex-col">
+<!-- Calendar Header -->
+<div class="flex justify-between items-center p-6 border-b border-white/10 bg-surface-container">
+<div class="flex items-center gap-4">
+<h3 class="text-headline-md font-headline-md text-on-surface tracking-tight">October 2024</h3>
+<div class="flex gap-1">
+<button class="p-1 hover:bg-white/5 rounded transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="p-1 hover:bg-white/5 rounded transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="text-label-md flex items-center gap-2 px-3 py-1 bg-surface-container-highest/50 rounded-full border border-white/5 font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary"></span> Critical
+                        </span>
+<span class="text-label-md flex items-center gap-2 px-3 py-1 bg-surface-container-highest/50 rounded-full border border-white/5 font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span> Routine
+                        </span>
+</div>
+</div>
+<!-- Calendar Days Label -->
+<div class="calendar-grid border-b border-white/10 text-center py-3 bg-surface-container-lowest">
+<div class="text-label-md text-on-surface-variant opacity-70 font-bold uppercase">Sun</div>
+<div class="text-label-md text-on-surface-variant opacity-70 font-bold uppercase">Mon</div>
+<div class="text-label-md text-on-surface-variant opacity-70 font-bold uppercase">Tue</div>
+<div class="text-label-md text-on-surface-variant opacity-70 font-bold uppercase">Wed</div>
+<div class="text-label-md text-on-surface-variant opacity-70 font-bold uppercase">Thu</div>
+<div class="text-label-md text-on-surface-variant opacity-70 font-bold uppercase">Fri</div>
+<div class="text-label-md text-on-surface-variant opacity-70 font-bold uppercase">Sat</div>
+</div>
+<!-- Calendar Grid -->
+<div class="calendar-grid flex-grow bg-surface-container-low min-h-[500px]">
+<!-- Week 1 -->
+<div class="date-cell p-4 border-r border-b border-white/5 opacity-20 font-mono-technical">29</div>
+<div class="date-cell p-4 border-r border-b border-white/5 opacity-20 font-mono-technical">30</div>
+<div class="date-cell relative p-4 border-r border-b border-white/5 font-mono-technical text-on-surface hover:bg-white/5 cursor-pointer group transition-colors">
+<span>01</span>
+<div class="mt-2 flex flex-col gap-1">
+<div class="h-1.5 w-full rounded-full bg-secondary/30 relative overflow-hidden">
+<div class="absolute inset-0 bg-secondary"></div>
+</div>
+</div>
+</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">02</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">03</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">04</div>
+<div class="date-cell p-4 border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">05</div>
+<!-- Week 2 -->
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">06</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">07</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">08</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical bg-primary/5 ring-1 ring-inset ring-primary/20 hover:bg-primary/10 cursor-pointer transition-all">
+<span class="text-primary font-bold">09</span>
+<div class="mt-2 flex flex-col gap-1">
+<div class="h-1.5 w-full rounded-full bg-primary"></div>
+<div class="h-1.5 w-full rounded-full bg-secondary"></div>
+</div>
+</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">10</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">11</div>
+<div class="date-cell p-4 border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">12</div>
+<!-- Week 3 -->
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">13</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">14</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">15</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">16</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">17</div>
+<div class="date-cell p-4 border-r border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">18</div>
+<div class="date-cell p-4 border-b border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">19</div>
+<!-- Week 4 -->
+<div class="date-cell p-4 border-r border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">20</div>
+<div class="date-cell p-4 border-r border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">21</div>
+<div class="date-cell p-4 border-r border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">22</div>
+<div class="date-cell p-4 border-r border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">23</div>
+<div class="date-cell p-4 border-r border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">24</div>
+<div class="date-cell p-4 border-r border-white/5 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">25</div>
+<div class="date-cell p-4 font-mono-technical hover:bg-white/5 cursor-pointer transition-colors">26</div>
+</div>
+</div>
+<!-- Details Sidebar -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-grid-gutter">
+<!-- Assignments Card -->
+<div class="bg-surface-container-low border border-white/10 rounded-xl p-6 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-label-md text-on-surface-variant uppercase tracking-[0.1em] font-bold">Today's Assignments</h4>
+<span class="font-mono-technical text-primary text-sm font-bold">OCT 09</span>
+</div>
+<div class="space-y-4">
+<!-- Card 1 -->
+<div class="p-4 rounded-lg bg-surface-container-highest border border-white/5 hover:border-primary/30 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-2">
+<h5 class="text-body-md font-bold text-on-surface">Switch Maintenance - T3</h5>
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+</div>
+<p class="font-mono-technical text-on-surface-variant text-[11px] mb-4">Terminal 3, Hub Alpha</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-1.5 font-mono-technical">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container flex items-center justify-center text-[9px] font-bold" title="John D.">JD</div>
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container flex items-center justify-center text-[9px] font-bold" title="Sarah M.">SM</div>
+</div>
+<span class="text-[10px] font-bold uppercase px-2 py-0.5 bg-primary/10 text-primary rounded border border-primary/20 font-mono-technical">IN PROGRESS</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-4 rounded-lg bg-surface-container-highest border border-white/5 hover:border-secondary/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h5 class="text-body-md font-bold text-on-surface">UPS Battery Diagnostic</h5>
+<span class="material-symbols-outlined text-secondary text-[18px]">build</span>
+</div>
+<p class="font-mono-technical text-on-surface-variant text-[11px] mb-4">Server Room B, Sector 4</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-1.5 font-mono-technical">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container flex items-center justify-center text-[9px] font-bold" title="Robert K.">RK</div>
+</div>
+<span class="text-[10px] font-bold uppercase px-2 py-0.5 bg-white/5 text-on-surface-variant rounded border border-white/10 font-mono-technical">PENDING</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-4 rounded-lg bg-surface-container-highest border border-white/5 hover:border-error/30 transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h5 class="text-body-md font-bold text-on-surface">Antenna Alignment</h5>
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+</div>
+<p class="font-mono-technical text-on-surface-variant text-[11px] mb-4">Roof Access, Terminal 2</p>
+<div class="flex items-center justify-between">
+<div class="flex -space-x-1.5 font-mono-technical">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-container flex items-center justify-center text-[9px] font-bold">T+</div>
+</div>
+<span class="text-[10px] font-bold uppercase px-2 py-0.5 bg-error/10 text-error rounded border border-error/20 font-mono-technical">CRITICAL BLOCK</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Utilization Widget -->
+<div class="bg-surface-container-low border border-white/10 rounded-xl p-6">
+<h4 class="text-label-md text-on-surface-variant uppercase tracking-[0.1em] mb-6 font-bold">Crew Allocation</h4>
+<div class="flex items-end gap-3 h-24 mb-4">
+<div class="flex-grow bg-primary/10 rounded-t-sm relative group h-[85%]">
+<div class="absolute bottom-0 w-full bg-primary h-full origin-bottom transform scale-y-[0.85]"></div>
+</div>
+<div class="flex-grow bg-primary/10 rounded-t-sm relative h-[60%]">
+<div class="absolute bottom-0 w-full bg-primary h-full origin-bottom transform scale-y-[0.60]"></div>
+</div>
+<div class="flex-grow bg-primary/10 rounded-t-sm relative h-[95%]">
+<div class="absolute bottom-0 w-full bg-primary h-full origin-bottom transform scale-y-[0.95]"></div>
+</div>
+<div class="flex-grow bg-primary/10 rounded-t-sm relative h-[40%]">
+<div class="absolute bottom-0 w-full bg-primary h-full origin-bottom transform scale-y-[0.40]"></div>
+</div>
+<div class="flex-grow bg-primary/10 rounded-t-sm relative h-[70%]">
+<div class="absolute bottom-0 w-full bg-primary h-full origin-bottom transform scale-y-[0.70]"></div>
+</div>
+</div>
+<div class="flex justify-between text-[10px] font-bold text-on-surface-variant/50 font-mono-technical uppercase">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Scan QR Toast -->
+<div class="fixed bottom-8 right-8 bg-surface-container-high border border-primary/30 rounded-xl p-4 flex items-center gap-4 shadow-2xl transition-all duration-500 translate-y-0" id="qr-toast">
+<div class="bg-primary/10 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary text-[24px]">qr_code_2</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">Scan to Verify PM</p>
+<p class="font-mono-technical text-on-surface-variant text-[11px]">Awaiting hardware handshake...</p>
+</div>
+</div>
+<script>
+    // Interactive calendar date selection
+    const dates = document.querySelectorAll('.date-cell');
+    dates.forEach(date => {
+        date.addEventListener('click', function() {
+            dates.forEach(d => {
+                d.classList.remove('bg-primary/5', 'ring-1', 'ring-inset', 'ring-primary/20');
+                const span = d.querySelector('span');
+                if(span) span.classList.remove('text-primary', 'font-bold');
+            });
+            
+            if (!this.classList.contains('opacity-20')) {
+                this.classList.add('bg-primary/5', 'ring-1', 'ring-inset', 'ring-primary/20');
+                const span = this.querySelector('span');
+                if(span) span.classList.add('text-primary', 'font-bold');
+            }
+        });
+    });
+</script>
+</body></html>

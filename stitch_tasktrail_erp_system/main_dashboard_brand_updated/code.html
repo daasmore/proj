@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina Command | IAS Support Infrastructure</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#00a9c1",
+                        "inverse-primary": "#006877",
+                        "on-secondary": "#1e2e5d",
+                        "primary-fixed": "#a5eeff",
+                        "outline": "#869396",
+                        "primary": "#00A9C1",
+                        "surface-variant": "#32343e",
+                        "secondary": "#b6c4fd",
+                        "surface-container-low": "#191b24",
+                        "on-tertiary-container": "#313134",
+                        "on-surface": "#e1e1ef",
+                        "tertiary-fixed-dim": "#c7c6c9",
+                        "on-primary-container": "#003841",
+                        "secondary-fixed-dim": "#b6c4fd",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#364475",
+                        "error": "#ffb4ab",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#282933",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-bright": "#373943",
+                        "on-surface-variant": "#bcc9cc",
+                        "surface-dim": "#11131c",
+                        "inverse-surface": "#e1e1ef",
+                        "on-secondary-container": "#a5b3eb",
+                        "surface-container-highest": "#32343e",
+                        "surface-container": "#1d1f29",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "primary-fixed-dim": "#58d7f0",
+                        "background": "#11131c",
+                        "tertiary": "#c7c6c9",
+                        "on-primary-fixed": "#001f25",
+                        "on-tertiary-fixed-variant": "#464649",
+                        "on-tertiary": "#303033",
+                        "on-tertiary-fixed": "#1b1b1e",
+                        "outline-variant": "#3d494c",
+                        "inverse-on-surface": "#2e303a",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#061847",
+                        "surface-container-lowest": "#0c0e17",
+                        "tertiary-container": "#9a999c",
+                        "tertiary-fixed": "#e4e2e5",
+                        "on-primary": "#00363f",
+                        "surface-tint": "#58d7f0",
+                        "on-background": "#e1e1ef",
+                        "secondary-container": "#364475",
+                        "surface": "#11131c",
+                        "status-up": "#00A9C1",
+                        "status-down": "#ffb4ab",
+                        "status-warning": "#f8c428",
+                        "status-maintenance": "#b6c4fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "grid-gutter": "20px",
+                        "container-padding": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "label-md": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-xl": ["Geist"],
+                        "data-mono": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "data-mono": ["13px", {"lineHeight": "18px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(29, 31, 41, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0.25rem;
+        }
+        .monitor-glow {
+            filter: drop-shadow(0 0 8px rgba(0, 169, 193, 0.4));
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0e17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #32343e;
+            border-radius: 10px;
+        }
+        @keyframes scan {
+            0% { left: 0%; opacity: 0; }
+            5% { opacity: 0.5; }
+            95% { opacity: 0.5; }
+            100% { left: 100%; opacity: 0; }
+        }
+        .animate-scan {
+            animation: scan 8s linear infinite;
+        }
+        .font-ui { font-family: 'Geist', sans-serif; }
+        .font-tech { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-ui overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-r border-white/10 flex flex-col py-6">
+<div class="mb-10 px-6">
+<img alt="IAS Support Logo" class="h-10 object-contain mb-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhYK80hrhmt55PT4FiS3HpztOGbp3chYHVndszZVss0BdbDueAgb0PYi6B_qRuY79wNqtyyqNc7iT-pEFZIKRpMnDjWKtg1xdO2p7MJd_a7M5wVEDFdfi79CiFIJ2Z2aM8mchkG9BDMHPfSY96k1kcbGGEOKCF6BhEF5Y0urmeejazJTbNEl-Ic12QtghYMUePIhiw2P-xf5_EvaMWdGM-VMDybfc6nzvx8WIYPnXuu1fhZjY2mJLcVM3MHrQr8dKq-3W1A0dx50w"/>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Lumina Command Hub</p>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-primary border-l-2 border-primary bg-primary/5 font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-white/5 font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">hub</span>
+<span class="font-label-md text-label-md uppercase">Network Monitoring</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-white/5 font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="font-label-md text-label-md uppercase">PM Schedule</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-white/5 font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">build</span>
+<span class="font-label-md text-label-md uppercase">Work Orders</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-white/5 font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-label-md text-label-md uppercase">Inventory</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-white/5 font-medium transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+<span class="font-label-md text-label-md uppercase">Scan QR</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<div class="px-6 mb-4">
+<span class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full border border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                SYSTEM STABLE
+            </span>
+</div>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+<span class="font-label-md text-label-md uppercase">Support</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant hover:text-primary hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+<span class="font-label-md text-label-md uppercase">Logs</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full h-16 z-40 bg-surface/60 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-container ml-64 pl-[280px]">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-extrabold text-primary tracking-tight">Lumina Command</span>
+<nav class="flex gap-6">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 h-16 flex items-center transition-colors" href="#">Live Alerts</a>
+<a class="text-on-surface-variant hover:bg-white/5 px-2 h-16 flex items-center transition-colors font-medium" href="#">Field Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-white/5 rounded-lg transition-colors cursor-pointer active:scale-95">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<button class="bg-primary text-on-primary font-bold px-6 py-2 rounded hover:brightness-110 active:scale-95 transition-all">
+            Maintenance Mode
+        </button>
+<div class="flex items-center pl-6 border-l border-white/10">
+<img alt="Operations Officer Profile" class="w-9 h-9 rounded-full border border-primary/30 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC16XKSkNGx2tufVPlSUeF0WTvRv9GIizHCm9FYXUoiuKtSfE8kGc5CiVkR-o2PnmRTbP2hYBYOT_PPBokrAfolC2s_yvoVwXxXiuxQfhLxpRHYlOTm08B7eAZVAceZRm2aZUNqNjzg27pI_YdWcRNcQP8Y6zwFWP47yLCivoAU_l0ZS1cOP6Ecic-oPef9fBXaUIzSawB6W2SfQ1bEhOj05rQAAHrR1zZclj_SzL2GU_G5eccDEdWoRXgkrIKikDpRWtOBlX9xZf8"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 mt-16 p-container h-[calc(100vh-64px)] overflow-y-auto bg-background">
+<div class="grid grid-cols-12 gap-grid-gutter">
+<!-- Hero: Network Health -->
+<section class="col-span-12 lg:col-span-8 glass-card p-container flex flex-col justify-between min-h-[300px]">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-tech text-label-sm uppercase text-on-surface-variant tracking-wider">Infrastructure Metric // Real-time</h2>
+<h1 class="font-headline-xl text-headline-xl mt-2">Network Health: <span class="font-tech text-primary drop-shadow-[0_0_10px_rgba(0,169,193,0.5)]">98.4%</span></h1>
+</div>
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">shutter_speed</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[98.4%] shadow-[0_0_20px_rgba(0,169,193,0.6)]"></div>
+</div>
+<div class="flex justify-between font-tech text-[12px]">
+<div class="flex items-center gap-4">
+<span class="text-on-surface-variant font-tech">UPTIME: <span class="text-on-surface font-tech font-bold">29d 4h 12m</span></span>
+<span class="text-on-surface-variant font-tech">STATUS: <span class="text-primary uppercase font-bold font-tech">Optimal</span></span>
+</div>
+<span class="text-on-surface-variant font-tech">SLA TARGET: <span class="text-on-surface font-tech font-bold">99.9%</span></span>
+</div>
+</div>
+</section>
+<!-- Alerts -->
+<section class="col-span-12 lg:col-span-4 glass-card p-container flex flex-col">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-headline-sm">Active Alerts</h3>
+<span class="bg-error-container text-error font-tech text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-widest">4 Critical</span>
+</div>
+<div class="space-y-3 overflow-y-auto pr-2 flex-grow max-h-[200px]">
+<div class="p-4 bg-surface-container-high/40 border-l-4 border-status-down rounded flex gap-3 items-start">
+<span class="material-symbols-outlined text-status-down text-xl">error</span>
+<div>
+<p class="font-bold text-sm">Core Switch Alpha - PORT DOWN</p>
+<p class="font-tech text-[11px] text-on-surface-variant mt-1 uppercase">S. Hangar Rack 4B • 14:14:02</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-high/40 border-l-4 border-status-warning rounded flex gap-3 items-start">
+<span class="material-symbols-outlined text-status-warning text-xl">warning</span>
+<div>
+<p class="font-bold text-sm">AP-West High Latency</p>
+<p class="font-tech text-[11px] text-on-surface-variant mt-1 uppercase">Runway 9 Terminal • 13:45:10</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-high/40 border-l-4 border-status-maintenance rounded flex gap-3 items-start">
+<span class="material-symbols-outlined text-status-maintenance text-xl">build</span>
+<div>
+<p class="font-bold text-sm">Firmware Update Pending</p>
+<p class="font-tech text-[11px] text-on-surface-variant mt-1 uppercase">Firewall Cluster A • 11:30:00</p>
+</div>
+</div>
+</div>
+<button class="mt-4 w-full py-2 border border-white/10 rounded font-label-md text-label-md text-on-surface-variant hover:bg-white/5 transition-colors uppercase">
+                Audit History
+            </button>
+</section>
+<!-- Metrics Row -->
+<div class="col-span-12 md:col-span-4 glass-card p-container">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+<span class="font-label-md text-label-md uppercase">Active Work Orders</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-tech text-headline-md text-headline-md font-bold">12</span>
+<span class="font-tech text-primary text-[11px] font-bold">+2 Today</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 glass-card p-container">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[18px]">event</span>
+<span class="font-label-md text-label-md uppercase">Scheduled PMs</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-tech text-headline-md text-headline-md font-bold">04</span>
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-status-maintenance border-2 border-background"></div>
+<div class="w-6 h-6 rounded-full bg-status-maintenance border-2 border-background opacity-60"></div>
+</div>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 glass-card p-container">
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span class="font-label-md text-label-md uppercase">Low Stock Alerts</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-tech text-headline-md text-headline-md text-status-warning font-bold">08</span>
+<span class="font-tech text-[11px] text-on-surface-variant uppercase font-bold">SFP+ Modules</span>
+</div>
+</div>
+<!-- High Precision Chart Section -->
+<section class="col-span-12 lg:col-span-9 glass-card p-container min-h-[420px]">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="font-headline-sm text-headline-sm">Network Throughput</h3>
+<p class="font-tech text-[12px] text-on-surface-variant uppercase mt-1">Aggregated Regional Traffic (Gbps)</p>
+</div>
+<div class="flex gap-2 font-tech">
+<div class="px-3 py-1 bg-primary/10 text-primary rounded text-[10px] font-bold border border-primary/20 font-tech">LIVE</div>
+<div class="px-3 py-1 bg-surface-container rounded text-[10px] font-bold text-on-surface-variant border border-white/5 font-tech">24H</div>
+</div>
+</div>
+<div class="relative h-64 w-full bg-surface-container-lowest/30 rounded border border-white/5 overflow-hidden">
+<!-- Grid Lines -->
+<div class="absolute inset-0 grid grid-cols-12 grid-rows-4 opacity-20">
+<div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div>
+<div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div>
+<div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div><div class="border-r border-b border-white/20"></div>
+</div>
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 200">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00A9C1" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#00A9C1" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,160 Q100,120 200,170 T400,90 T600,140 T800,70 T1000,100 L1000,200 L0,200 Z" fill="url(#chartGradient)"></path>
+<path class="monitor-glow" d="M0,160 Q100,120 200,170 T400,90 T600,140 T800,70 T1000,100" fill="none" stroke="#00A9C1" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute inset-y-0 w-px bg-primary/40 animate-scan"></div>
+</div>
+<div class="flex justify-between mt-6 font-tech text-[10px] text-on-surface-variant font-bold">
+<span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>23:59</span>
+</div>
+</section>
+<!-- Technical Ping Log -->
+<section class="col-span-12 lg:col-span-3 glass-card p-container flex flex-col">
+<div class="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
+<h4 class="font-label-md text-label-md text-on-surface-variant uppercase">Ping Log</h4>
+<div class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></div>
+</div>
+<div class="flex-grow space-y-3 overflow-hidden font-tech text-[11px]" id="ping-log">
+<div class="flex justify-between items-center text-primary border-b border-white/5 pb-1">
+<span class="opacity-80 font-tech">P-GATEWAY-01</span>
+<span class="font-bold font-tech">12ms</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant border-b border-white/5 pb-1">
+<span class="opacity-80 font-tech">S-HAN-AP-04</span>
+<span class="font-bold font-tech">45ms</span>
+</div>
+<div class="flex justify-between items-center text-primary border-b border-white/5 pb-1">
+<span class="opacity-80 font-tech">R-TOWER-CORE</span>
+<span class="font-bold font-tech">8ms</span>
+</div>
+<div class="flex justify-between items-center text-primary border-b border-white/5 pb-1">
+<span class="opacity-80 font-tech">P-GATEWAY-02</span>
+<span class="font-bold font-tech">14ms</span>
+</div>
+<div class="flex justify-between items-center text-status-warning border-b border-white/5 pb-1">
+<span class="opacity-80 font-tech">S-CARGO-HUB</span>
+<span class="font-bold font-tech">182ms</span>
+</div>
+<div class="flex justify-between items-center text-primary border-b border-white/5 pb-1">
+<span class="opacity-80 font-tech">INTERNAL-DNS-A</span>
+<span class="font-bold font-tech">2ms</span>
+</div>
+<div class="flex justify-between items-center text-status-down border-b border-white/5 pb-1">
+<span class="opacity-80 font-tech">W-NODE-09</span>
+<span class="font-bold font-tech">TIMEOUT</span>
+</div>
+</div>
+<div class="mt-4 flex items-center justify-center">
+<span class="text-[9px] text-on-surface-variant font-tech animate-pulse uppercase tracking-[0.2em]">Data Synchronizing...</span>
+</div>
+</section>
+</div>
+</main>
+<script>
+    const log = document.getElementById('ping-log');
+    const items = ['P-GATEWAY-01', 'S-HAN-AP-04', 'R-TOWER-CORE', 'P-GATEWAY-02', 'S-CARGO-HUB', 'INTERNAL-DNS-A', 'BACKHAUL-PRI', 'W-NODE-09'];
+    
+    setInterval(() => {
+        if (log.children.length > 10) {
+            log.removeChild(log.lastElementChild);
+        }
+        const name = items[Math.floor(Math.random() * items.length)];
+        const pingValue = Math.floor(Math.random() * 60) + 2;
+        
+        let color = 'text-primary';
+        let valText = pingValue + 'ms';
+        
+        if (pingValue > 40) color = 'text-on-surface-variant';
+        if (pingValue > 55 && Math.random() > 0.8) {
+            color = 'text-status-warning';
+        }
+        
+        const div = document.createElement('div');
+        div.className = `flex justify-between items-center ${color} border-b border-white/5 pb-1 transition-all duration-700 opacity-0 transform -translate-y-2 font-tech`;
+        div.innerHTML = `<span class="opacity-80 font-tech">${name}</span><span class="font-bold font-tech">${valText}</span>`;
+        
+        log.prepend(div);
+        setTimeout(() => {
+            div.classList.remove('opacity-0', '-translate-y-2');
+        }, 50);
+    }, 4000);
+</script>
+</body></html>
